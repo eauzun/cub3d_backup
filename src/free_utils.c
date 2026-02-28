@@ -6,7 +6,7 @@
 /*   By: emuzun <emuzun@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 18:21:12 by ecakdemi          #+#    #+#             */
-/*   Updated: 2026/02/19 01:24:25 by emuzun           ###   ########.fr       */
+/*   Updated: 2026/02/19 04:10:33 by emuzun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,13 @@ void	free_map(t_map *map)
 	map->width = 0;
 }
 
-void free_grid(char **map, int height)
+void	free_grid(char **map, int height)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	if (!map)
-		return;
+		return ;
 	while (i < height)
 	{
 		if (map[i])
@@ -46,17 +46,17 @@ void free_grid(char **map, int height)
 	free(map);
 }
 
-free_config(t_config *config)
+void	free_config(t_config *config)
 {
-	if(!config)
-		return (0);
-	if(config->no)
+	if (!config)
+		return ;
+	if (config->no)
 		free(config->no);
-	if(config->so)
+	if (config->so)
 		free(config->so);
-	if(config->we)
+	if (config->we)
 		free(config->we);
-	if(config->ea)
+	if (config->ea)
 		free(config->ea);
 }
 

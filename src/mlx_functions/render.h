@@ -56,6 +56,8 @@ typedef struct s_image
 	int		height;
 }	t_image;
 
+typedef struct s_game	t_game;
+
 typedef struct s_render
 {
 	void		*mlx;
@@ -64,6 +66,7 @@ typedef struct s_render
 	t_image		images[4];
 	t_map		*map;
 	t_config	*config;
+	t_game		*game;
 	t_player	player;
 	int			key_w;
 	int			key_s;

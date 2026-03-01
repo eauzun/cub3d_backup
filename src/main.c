@@ -6,7 +6,7 @@
 /*   By: emuzun <emuzun@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 18:21:07 by ecakdemi          #+#    #+#             */
-/*   Updated: 2026/03/01 23:21:00 by emuzun           ###   ########.fr       */
+/*   Updated: 2026/03/02 01:15:48 by emuzun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ int	main(int argc, char **argv)
 	ft_bzero(&game, sizeof(t_game));
 	ft_bzero(&render, sizeof(t_render));
 	init_config(&game.config);
+	game.current_line = NULL;
 	if (argc != 2)
 	{
 		write(2, "Usage: ./cub3d <map_file>\n", 25);
@@ -38,6 +39,7 @@ int	main(int argc, char **argv)
 	map_parse(argv[1], &game);
 	render.map = &game.map;
 	render.config = &game.config;
+	render.game = &game;
 	init_player(&render);
 	init_render(&render);
 	mlx_loop(render.mlx);
